@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON CITY: CHRONICLES</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ─────────────────────────────────────────────────── LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-logo">
+    <div class="logo-top">NEON CITY</div>
+    <div class="logo-sub">CHRONICLES</div>
+    <div class="logo-line"></div>
+    <div id="loading-bar-wrap"><div id="loading-bar"></div></div>
+    <div id="loading-text">INITIALIZING NEURAL INTERFACE…</div>
+  </div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── MAIN MENU -->
+<div id="main-menu" class="hidden">
+  <div class="menu-bg-city"></div>
+  <div class="rain-overlay"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <div class="menu-content">
+    <div class="menu-logo">
+      <div class="menu-logo-top">NEON CITY</div>
+      <div class="menu-logo-sub">C H R O N I C L E S</div>
+      <div class="menu-logo-tagline">THE CITY NEVER SLEEPS — BUT IT WILL BOW TO YOU</div>
+    </div>
+    <nav class="menu-nav">
+      <button class="menu-btn" id="btn-new-game">[ NEW GAME ]</button>
+      <button class="menu-btn" id="btn-continue" disabled>[ CONTINUE ]</button>
+      <button class="menu-btn" id="btn-settings">[ SETTINGS ]</button>
+      <button class="menu-btn" id="btn-credits">[ CREDITS ]</button>
+    </nav>
+    <div class="menu-footer">v1.0.0 &nbsp;|&nbsp; © 2087 NEON CITY CORP</div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── CHARACTER SELECT -->
+<div id="char-select" class="hidden">
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <h2 class="screen-title">SELECT YOUR CLASS</h2>
+  <div class="class-cards" id="class-cards"></div>
+  <div class="class-detail" id="class-detail">
+    <div id="class-name"></div>
+    <div id="class-lore"></div>
+    <div id="class-stats"></div>
+  </div>
+  <button class="menu-btn" id="btn-start-run">[ DEPLOY ]</button>
+  <button class="menu-btn btn-back" id="btn-class-back">[ BACK ]</button>
+</div>
+
+<!-- ─────────────────────────────────────────────────── GAME CONTAINER -->
+<div id="game-container" class="hidden">
+  <!-- Canvas layers -->
+  <canvas id="canvas-bg"    class="game-canvas"></canvas>
+  <canvas id="canvas-world" class="game-canvas"></canvas>
+  <canvas id="canvas-fx"    class="game-canvas"></canvas>
+  <canvas id="canvas-ui"    class="game-canvas"></canvas>
+
+  <!-- DOM HUD overlays -->
+  <div id="hud">
+    <div id="hud-top-left">
+      <div class="stat-bar-wrap">
+        <span class="stat-label">HP</span>
+        <div class="stat-bar"><div id="bar-hp" class="bar-fill hp"></div></div>
+        <span id="val-hp" class="stat-val">100</span>
+      </div>
+      <div class="stat-bar-wrap">
+        <span class="stat-label">EP</span>
+        <div class="stat-bar"><div id="bar-ep" class="bar-fill ep"></div></div>
+        <span id="val-ep" class="stat-val">100</span>
+      </div>
+      <div class="stat-bar-wrap">
+        <span class="stat-label">XP</span>
+        <div class="stat-bar"><div id="bar-xp" class="bar-fill xp"></div></div>
+        <span id="val-xp" class="stat-val">0</span>
+      </div>
+    </div>
+
+    <div id="hud-top-center">
+      <div id="hud-clock"></div>
+      <div id="hud-district"></div>
+      <div id="hud-weather"></div>
+    </div>
+
+    <div id="hud-top-right">
+      <div id="hud-credits">¢ <span id="val-credits">0</span></div>
+      <div id="hud-level">LVL <span id="val-level">1</span></div>
+      <div id="hud-faction"></div>
+    </div>
+
+    <!-- Hotbar -->
+    <div id="hotbar">
+      <div class="hotbar-slot" id="slot-1"><span class="slot-key">1</span><div class="slot-icon" id="sicon-1"></div><div class="slot-cd" id="scd-1"></div></div>
+      <div class="hotbar-slot" id="slot-2"><span class="slot-key">2</span><div class="slot-icon" id="sicon-2"></div><div class="slot-cd" id="scd-2"></div></div>
+      <div class="hotbar-slot" id="slot-3"><span class="slot-key">3</span><div class="slot-icon" id="sicon-3"></div><div class="slot-cd" id="scd-3"></div></div>
+      <div class="hotbar-slot" id="slot-4"><span class="slot-key">4</span><div class="slot-icon" id="sicon-4"></div><div class="slot-cd" id="scd-4"></div></div>
+      <div class="hotbar-slot" id="slot-q"><span class="slot-key">Q</span><div class="slot-icon" id="sicon-q"></div><div class="slot-cd" id="scd-q"></div></div>
+      <div class="hotbar-slot" id="slot-e"><span class="slot-key">E</span><div class="slot-icon" id="sicon-e"></div><div class="slot-cd" id="scd-e"></div></div>
+      <div class="hotbar-slot" id="slot-r"><span class="slot-key">R</span><div class="slot-icon" id="sicon-r"></div><div class="slot-cd" id="scd-r"></div></div>
+    </div>
+
+    <!-- Minimap -->
+    <div id="minimap-wrap">
+      <canvas id="minimap-canvas" width="160" height="160"></canvas>
+      <div id="minimap-label">MAP</div>
+    </div>
+
+    <!-- Combat log -->
+    <div id="combat-log"></div>
+
+    <!-- Quest tracker -->
+    <div id="quest-tracker"></div>
+
+    <!-- Notification area -->
+    <div id="notifications"></div>
+  </div>
+
+  <!-- Dialogue box -->
+  <div id="dialogue-box" class="hidden">
+    <div id="dlg-speaker"></div>
+    <div id="dlg-portrait"></div>
+    <div id="dlg-text"></div>
+    <div id="dlg-choices"></div>
+  </div>
+
+  <!-- Pause / inventory / skill overlays -->
+  <div id="overlay-pause"     class="game-overlay hidden"><div class="overlay-inner"><h2>PAUSED</h2><button id="btn-resume">RESUME</button><button id="btn-quit-game">QUIT</button></div></div>
+  <div id="overlay-inventory" class="game-overlay hidden"></div>
+  <div id="overlay-skills"    class="game-overlay hidden"></div>
+  <div id="overlay-map"       class="game-overlay hidden"></div>
+  <div id="overlay-quests"    class="game-overlay hidden"></div>
+  <div id="overlay-hacking"   class="game-overlay hidden"></div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── SETTINGS -->
+<div id="settings-screen" class="hidden">
+  <div class="scanlines"></div>
+  <h2 class="screen-title">SETTINGS</h2>
+  <div class="settings-grid">
+    <label>Master Volume<input type="range" id="set-master-vol" min="0" max="100" value="70"></label>
+    <label>Music Volume<input type="range" id="set-music-vol" min="0" max="100" value="60"></label>
+    <label>SFX Volume<input type="range" id="set-sfx-vol" min="0" max="100" value="80"></label>
+    <label>Particle Effects<input type="checkbox" id="set-particles" checked></label>
+    <label>Screen Shake<input type="checkbox" id="set-shake" checked></label>
+    <label>Scanlines<input type="checkbox" id="set-scanlines" checked></label>
+    <label>Show Damage Numbers<input type="checkbox" id="set-dmg-numbers" checked></label>
+  </div>
+  <button class="menu-btn" id="btn-settings-back">[ BACK ]</button>
+</div>
+
+<!-- ─────────────────────────────────────────────────── CREDITS -->
+<div id="credits-screen" class="hidden">
+  <div class="scanlines"></div>
+  <h2 class="screen-title">CREDITS</h2>
+  <div class="credits-body">
+    <p><strong>NEON CITY: CHRONICLES</strong></p>
+    <p>A Revolutionary Cyberpunk Action RPG</p>
+    <br/>
+    <p>Built with pure HTML5 Canvas &amp; Web Audio API</p>
+    <p>Procedurally generated worlds — infinite replayability</p>
+    <p>10 000+ lines of handcrafted game logic</p>
+    <br/>
+    <p><em>"The city never sleeps — but it will bow to you."</em></p>
+  </div>
+  <button class="menu-btn" id="btn-credits-back">[ BACK ]</button>
+</div>
+
+<!-- ─────────────────────────────────────────────────── GAME OVER -->
+<div id="game-over" class="hidden">
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <div class="go-content">
+    <div class="go-title" id="go-title">FLATLINED</div>
+    <div class="go-stats" id="go-stats"></div>
+    <button class="menu-btn" id="btn-respawn">[ RESPAWN — -10% CREDITS ]</button>
+    <button class="menu-btn" id="btn-main-menu-go">[ MAIN MENU ]</button>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── JS MODULES -->
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
